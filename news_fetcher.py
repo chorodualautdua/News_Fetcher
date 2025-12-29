@@ -36,8 +36,10 @@ def fetch_top_news():
         # 4. Print Hasil yang sudah bersih
         print(f"✅ Berhasil menarik {valid_data.totalResults} berita.\n")
         for art in valid_data.articles[:5]: # Tampilkan 5 berita teratas
+            title_len = len(art.title)
             print(f"- {art.title} (By: {art.author})")
-            print(f"  Link: {art.url}\n")
+            print(f"- {art.title} (By: {art.author})")
+            print(f"  [Karakter Judul: {title_len}]")
             print(f"  Publish Date: {art.publishedAt}\n")
     except ValidationError as e:
         print("❌ Struktur data API berubah:", e.json())
